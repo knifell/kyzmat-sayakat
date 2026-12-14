@@ -1,0 +1,30 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  text-decoration: none;
+  border-radius: var(--r-xs);
+  flex: none;
+}
+.brand__mark { width: var(--mark); height: var(--mark); flex: none; }
+.brand__word {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: var(--word);
+  line-height: 1;
+  white-space: nowrap;
+  letter-spacing: .005em;
+}
+.brand--dark .brand__word { color: var(--c-on-dark); }
+.brand--light .brand__word { color: var(--c-green); }
+
+.brand--header { --mark: 28px; --word: 1.1875rem; gap: 8px; }
+.brand--footer { --mark: 40px; --word: 1.5rem; }
+.brand--pass { --mark: 24px; --word: 1.0625rem; gap: 8px; min-height: 0; }
+@media (min-width: 1024px) { .brand--header { --mark: 36px; --word: 1.375rem; gap: 10px; } }
+/* узкий телефон: слово в две строки, чтобы шапка не вылезала за край */
+@media (max-width: 419.98px) {
+  .brand--header .brand__word { white-space: normal; width: min-content; font-size: 1.0625rem; line-height: 1.02; }
+}
+@media (max-width: 339.98px) { .brand--header .brand__word { display: none; } }

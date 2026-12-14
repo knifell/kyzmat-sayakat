@@ -1,0 +1,76 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--c-night-96);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--d-fast) var(--e-std);
+}
+.site-header.is-scrolled { border-bottom-color: var(--c-gold-line-soft); }
+
+.site-header__inner {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.site-header__inner > .brand { margin-right: auto; min-width: 0; }
+.site-header__tools { display: flex; align-items: center; gap: 8px; }
+
+.site-nav { display: none; }
+.site-header__phone, .site-header__cta { display: none !important; }
+
+@media (min-width: 1024px) {
+  .site-header__inner { gap: 20px; }
+  .site-header__inner > .brand { margin-right: 0; }
+  .site-nav { display: block; margin-right: auto; }
+  .site-nav ul { display: flex; gap: 14px; flex-wrap: nowrap; }
+  .site-nav a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--c-on-dark-muted);
+    font-size: .9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    border-radius: 4px;
+    transition: color var(--d-fast) var(--e-std);
+  }
+  .site-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 6px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--c-gold);
+    transform: scaleX(0);
+    transition: transform var(--d-fast) var(--e-std);
+  }
+  .site-nav a:hover, .site-nav a[aria-current="true"] { color: var(--c-on-dark); }
+  .site-nav a[aria-current="true"]::after { transform: none; }
+  .site-header__tools { gap: 16px; }
+  .site-header__cta { display: inline-flex !important; }
+  .menu-btn { display: none; }
+}
+@media (min-width: 1280px) {
+  .site-header__inner { gap: 28px; }
+  .site-nav ul { gap: 24px; }
+  .site-nav a { font-size: 1rem; }
+  .site-header__phone {
+    display: inline-flex !important;
+    align-items: center;
+    min-height: 44px;
+    color: var(--c-on-dark);
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    white-space: nowrap;
+    border-radius: 4px;
+  }
+  .site-header__phone:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+@media (max-width: 399.98px) { .site-header__inner { gap: 8px; } .site-header__tools { gap: 6px; } }

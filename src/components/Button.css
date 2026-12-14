@@ -1,0 +1,73 @@
+.btn {
+  --btn-h: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: var(--btn-h);
+  padding: 10px 24px;
+  border-radius: var(--r-sm);
+  border: 1.5px solid transparent;
+  font-family: var(--f-text);
+  font-size: var(--t-button);
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  transition:
+    background-color var(--d-fast) var(--e-std),
+    border-color var(--d-fast) var(--e-std),
+    color var(--d-fast) var(--e-std),
+    transform var(--d-press) var(--e-std);
+}
+.btn:active { transform: scale(.98); }
+.btn__icon { flex: none; }
+.btn__label { display: inline-flex; align-items: center; gap: 6px; }
+.btn__label > svg { flex: none; }
+.btn--full { display: flex; width: 100%; }
+
+.btn--md { --btn-h: 48px; padding-inline: 20px; }
+.btn--lg { --btn-h: 56px; }
+.btn--xl { --btn-h: 60px; font-size: 1.125rem; }
+@media (min-width: 1024px) { .btn--lg { --btn-h: 52px; } }
+
+/* Золотая — главная */
+.btn--gold { background: var(--c-gold); color: var(--c-night); }
+.btn--gold:active { background: var(--c-gold-press); }
+@media (hover: hover) { .btn--gold:hover { background: var(--c-gold-hover); } }
+
+/* Обводка — вторичная на светлом */
+.btn--outline { background: var(--c-white); color: var(--c-green); border-color: var(--c-green); }
+.btn--outline:active { background: var(--c-green-press); }
+@media (hover: hover) { .btn--outline:hover { background: var(--c-stone); } }
+
+/* Прозрачная — на тёмном */
+.btn--ghostDark { background: transparent; color: var(--c-on-dark); border-color: var(--c-white-45); }
+.btn--ghostDark:active { background: var(--c-white-14); }
+@media (hover: hover) { .btn--ghostDark:hover { background: var(--c-white-08); } }
+
+/* Зелёная заливка (WhatsApp в нижней панели) */
+.btn--green { background: var(--c-green); color: var(--c-on-dark); border-color: rgb(226 194 119 / .4); }
+.btn--green:active { background: var(--c-night); }
+@media (hover: hover) { .btn--green:hover { background: var(--c-green-hover); } }
+
+/* Текстовая с обводкой линии */
+.btn--text { background: transparent; color: var(--c-green); border-color: var(--c-line); }
+@media (hover: hover) { .btn--text:hover { border-color: var(--c-field-border); background: var(--c-stone); } }
+.btn--text:active { background: var(--c-green-press); }
+
+.btn.is-loading { cursor: progress; }
+.btn__spin {
+  width: 18px; height: 18px; flex: none;
+  border-radius: 50%;
+  border: 2.5px solid currentColor;
+  border-right-color: transparent;
+  animation: ks-spin 800ms linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:active { transform: none; }
+  .btn__spin { animation-duration: 2.4s; }
+}

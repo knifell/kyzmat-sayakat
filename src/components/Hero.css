@@ -1,0 +1,97 @@
+.hero {
+  position: relative;
+  background: var(--c-night);
+  padding-bottom: var(--section-y);
+  isolation: isolate;
+}
+
+.hero__copy { padding-top: 32px; }
+.hero__title {
+  font-size: var(--t-display);
+  line-height: 1.05;
+  font-weight: 500;
+  max-width: 16ch;
+  color: var(--c-on-dark);
+}
+.hero__lead {
+  margin-top: 16px;
+  font-size: var(--t-lead);
+  line-height: 1.55;
+  color: var(--c-on-dark-muted);
+  max-width: 34ch;
+}
+.hero-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+
+/* Телефон: сцена во всю ширину 4:3, табло наезжает на −32 px (мечеть остаётся видна) */
+.hero__scene {
+  margin-top: 32px;
+  aspect-ratio: 4 / 3;
+  max-height: 560px;
+  width: 100%;
+  overflow: hidden;
+  background: var(--c-night);
+}
+.hero__scene svg { width: 100%; height: 100%; }
+.hero__board { position: relative; margin-top: -32px; z-index: 1; }
+
+@media (min-width: 600px) {
+  .hero__copy { padding-top: 56px; }
+  .hero-actions { flex-direction: row; flex-wrap: wrap; }
+  .hero__scene { aspect-ratio: 16 / 9; }
+  .hero__board .board { max-width: 600px; margin-inline: auto; }
+}
+@media (min-width: 600px) and (max-width: 767.98px) { .hero__scene { aspect-ratio: 16 / 9; } }
+
+/* Планшет и ПК: сцена — фон на всю ширину, текст слева, табло справа */
+@media (min-width: 768px) {
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    min-height: min(760px, 88svh);
+    padding-bottom: 0;
+    overflow: hidden;
+  }
+  .hero__scene {
+    position: absolute;
+    inset: 0 -10% 0 24%;
+    margin: 0;
+    aspect-ratio: auto;
+    max-height: none;
+    width: auto;
+    z-index: -1;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 40%);
+    mask-image: linear-gradient(to right, transparent 0, #000 40%);
+  }
+  .hero__copy,
+  .hero__board {
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    align-items: center;
+  }
+  .hero__copy { padding-block: 72px; pointer-events: none; }
+  .hero__copy > * { grid-column: 1 / span 6; pointer-events: auto; }
+  .hero__title { max-width: 14ch; }
+  .hero__lead { max-width: 30ch; margin-top: 24px; }
+  .hero-actions { margin-top: 40px; flex-direction: column; align-items: stretch; }
+  .hero__copy { align-content: center; }
+  .hero__board { margin: 0 auto; padding-block: 56px; pointer-events: none; }
+  .hero__board .board { grid-column: 8 / span 5; max-width: none; margin: 0; pointer-events: auto; }
+}
+/* планшет 768–1023: колонки 7 + 5, табло справа */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .hero { min-height: 640px; }
+  .hero__scene { inset: 0 -20% 0 30%; }
+  .hero__copy > * { grid-column: 1 / span 6; }
+  .hero__title { font-size: 2.75rem; }
+  .hero__lead { font-size: 1.125rem; }
+  .hero__board .board { grid-column: 7 / span 6; padding: 18px 16px 14px; }
+  .hero__board .board__row { grid-template-columns: minmax(0, 1fr) 6.5rem 28px; gap: 8px; }
+  .hero__board .board__go { width: 28px; height: 28px; }
+  .hero__board .board__when .flap__text { font-size: 1.5rem; }
+}
+@media (min-width: 1024px) {
+  .hero-actions { flex-direction: row; align-items: center; }
+}

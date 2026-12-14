@@ -1,0 +1,36 @@
+.action-bar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 30;
+  display: flex;
+  gap: 12px;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: var(--c-night-96);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgb(226 194 119 / .25);
+  box-shadow: var(--sh-2);
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform var(--d-base-out) var(--e-in), visibility 0s linear var(--d-base-out);
+}
+.action-bar.is-shown {
+  transform: none;
+  visibility: visible;
+  transition: transform var(--d-base) var(--e-out), visibility 0s;
+}
+.action-bar .btn { --btn-h: 52px; padding-inline: 12px; min-width: 0; }
+.action-bar__book { flex: 1 1 56%; }
+.action-bar__wa { flex: 1 1 44%; gap: 6px; }
+.action-bar { container-type: inline-size; container-name: bar; }
+/* узкий экран или крупный шрифт: меньше отступов, без значка */
+@container bar (max-width: 22em) {
+  .action-bar .btn { padding-inline: 6px; font-size: 1rem; }
+  .action-bar__wa .btn__icon { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action-bar { transform: none; opacity: 0; transition: opacity 120ms linear, visibility 0s linear 120ms; }
+  .action-bar.is-shown { opacity: 1; transition: opacity 120ms linear, visibility 0s; }
+}
+@media (min-width: 1024px) { .action-bar { display: none; } }

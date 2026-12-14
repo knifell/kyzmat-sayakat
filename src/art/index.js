@@ -1,0 +1,13 @@
+// Все иллюстрации «Кызмат Саякат» в одном месте
+export { default as HeroScene } from './HeroScene.jsx'
+export { default as StepApply } from './StepApply.jsx'
+export { default as StepDocs } from './StepDocs.jsx'
+export { default as StepVisa } from './StepVisa.jsx'
+export { default as StepFlight } from './StepFlight.jsx'
+export { Icon, ICON_NAMES } from './Icons.jsx'
+export { default as Logo } from './Logo.jsx'
+export { default as Pattern } from './Pattern.jsx'
+export { default as DocsArt } from './DocsArt.jsx'
+export { default as ArchFrame, ARCH_D } from './ArchFrame.jsx'
+export { C as PALETTE } from './_shared.jsx'
+export { VideoPlane, VideoMedina, VideoAirport, VIDEO_ART } from './VideoScenes.jsx'

@@ -1,0 +1,37 @@
+.lang {
+  display: inline-flex;
+  flex: none;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--c-white-35);
+  padding: 2px;
+  gap: 2px;
+}
+.lang__btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--c-on-dark-muted);
+  font-size: .9375rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: background-color var(--d-fast) var(--e-std), color var(--d-fast) var(--e-std);
+  position: relative;
+}
+/* область касания 44 px даже при визуальной высоте 40 */
+.lang__btn::after { content: ""; position: absolute; inset: -2px 0; }
+.lang__btn[aria-pressed="true"] { background: var(--c-gold); color: var(--c-night); }
+@media (hover: hover) { .lang__btn[aria-pressed="false"]:hover { color: var(--c-on-dark); background: var(--c-white-08); } }
+
+.lang--lg { border: 0; padding: 0; gap: 12px; width: 100%; }
+.lang--lg .lang__btn {
+  flex: 1;
+  min-height: 48px;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--c-white-35);
+  color: var(--c-on-dark);
+  font-size: 1rem;
+}
+.lang--lg .lang__btn[aria-pressed="true"] { border-color: var(--c-gold); }

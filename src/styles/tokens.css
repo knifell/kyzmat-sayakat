@@ -1,0 +1,110 @@
+/* Токены дизайн-системы «Кызмат Саякат» (design/DESIGN.md, раздел 2). Hex — только здесь. */
+:root {
+  /* 2.1 Цвета */
+  --c-green: #0F4A3C;
+  --c-night: #0B2E26;
+  --c-gold: #C9A04A;
+  --c-gold-light: #E2C277;
+  --c-stone: #F2F4F1;
+  --c-sand: #EADFC8;
+  --c-ink: #14211D;
+  --c-white: #FFFFFF;
+  --c-paper: #FBF8F1;
+  --c-muted: #4B5A55;
+  --c-gold-ink: #7C5A14;
+  --c-on-dark: #FFFFFF;
+  --c-on-dark-muted: #C9D1CF;
+  --c-line: #D5DDD8;
+  --c-line-sand: #D8CBAE;
+  --c-field-border: #7D8A85;
+  --c-field-border-dark: #798C88;
+  --c-field-fill-dark: #1F3F37;
+  --c-gold-hover: #D4AE5C;
+  --c-gold-press: #B88F3C;
+  --c-green-hover: #135A49;
+  --c-green-press: #E4EAE6;
+  --c-green-tint: #E7EFEB;
+  --c-disabled: #C9CFCB;
+  --c-error: #A8322A;
+  --c-error-dark: #FFB4A6;
+  --c-success: #1F7A55;
+
+  /* полупрозрачные производные (те же токены, с альфой) */
+  --c-night-96: rgb(11 46 38 / .96);
+  --c-night-78: rgb(11 46 38 / .78);
+  --c-gold-line: rgb(226 194 119 / .35);
+  --c-gold-line-soft: rgb(226 194 119 / .18);
+  --c-gold-tint-dark: rgb(201 160 74 / .12);
+  --c-white-06: rgb(255 255 255 / .06);
+  --c-white-08: rgb(255 255 255 / .08);
+  --c-white-14: rgb(255 255 255 / .14);
+  --c-white-16: rgb(255 255 255 / .16);
+  --c-white-35: rgb(255 255 255 / .35);
+  --c-white-45: rgb(255 255 255 / .45);
+  --c-white-70: rgb(255 255 255 / .70);
+
+  /* фокус: на светлом — green, на тёмном переопределяется в .on-dark */
+  --focus: var(--c-green);
+
+  /* 2.2 Шрифты */
+  --f-display: Alegreya, "Iowan Old Style", Georgia, serif;
+  --f-text: Manrope, "Segoe UI", Roboto, system-ui, sans-serif;
+
+  /* 2.3 Шкала (телефон → ПК, clamp по ширине 360…1280) */
+  --t-display: clamp(2.5rem, 1.7174rem + 3.4783vw, 4.5rem);
+  --t-h2: clamp(2rem, 1.6087rem + 1.7391vw, 3rem);
+  --t-h3: clamp(1.5rem, 1.4022rem + .4348vw, 1.75rem);
+  --t-board: clamp(1.625rem, 1.5272rem + .4348vw, 1.875rem);
+  --t-price: clamp(2.25rem, 2.0543rem + .8696vw, 2.75rem);
+  --t-lead: clamp(1.125rem, 1.0516rem + .3261vw, 1.3125rem);
+  --t-body: clamp(1.0625rem, 1.038rem + .1087vw, 1.125rem);
+  --t-faq: clamp(1.125rem, 1.1006rem + .1087vw, 1.1875rem);
+  --t-label: 1rem;
+  --t-button: 1.0625rem;
+  --t-small: .9375rem;
+  --t-micro: .875rem;
+
+  /* 2.4 Отступы */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px;
+  --s-7: 32px; --s-8: 40px; --s-9: 56px; --s-10: 72px; --s-11: 96px; --s-12: 128px;
+
+  --pad: 20px;              /* поля контейнера */
+  --section-y: 56px;        /* отступ раздела */
+  --head-gap: 24px;         /* заголовок раздела → содержимое */
+  --card-gap: 12px;
+  --card-pad: 20px;
+  --header-h: 60px;
+  --container: 1200px;
+  --text-max: 760px;
+
+  /* 2.5 Радиусы */
+  --r-xs: 6px; --r-sm: 12px; --r-md: 20px; --r-lg: 28px; --r-pill: 999px; --r-pass: 16px;
+
+  /* 2.6 Тени */
+  --sh-1: 0 1px 2px rgb(11 46 38 / .06), 0 4px 12px rgb(11 46 38 / .06);
+  --sh-2: 0 12px 28px -10px rgb(11 46 38 / .28);
+  --sh-3: 0 28px 64px -24px rgb(0 0 0 / .55);
+
+  /* 2.7 Движение */
+  --d-press: 100ms;
+  --d-fast: 160ms;
+  --d-base: 260ms;
+  --d-base-out: 170ms;
+  --d-slow: 360ms;
+  --d-slow-out: 240ms;
+  --d-flap: 420ms;
+  --e-out: cubic-bezier(.22, 1, .36, 1);
+  --e-in: cubic-bezier(.4, 0, 1, 1);
+  --e-std: cubic-bezier(.2, 0, 0, 1);
+}
+
+@media (min-width: 600px) {
+  :root { --pad: 32px; --section-y: 80px; --head-gap: 32px; --card-gap: 16px; --card-pad: 24px; }
+}
+@media (min-width: 1024px) {
+  :root { --pad: 48px; --section-y: 112px; --head-gap: 40px; --card-gap: 24px; --card-pad: 28px; --header-h: 76px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --d-base: 0ms; --d-base-out: 0ms; --d-press: 0ms; }
+}
