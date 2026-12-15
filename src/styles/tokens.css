@@ -99,10 +99,10 @@
 }
 
 @media (min-width: 600px) {
-  :root { --pad: 32px; --section-y: 80px; --head-gap: 32px; --card-gap: 16px; --card-pad: 24px; }
+  :root { --pad: 32px; --section-y: 64px; --head-gap: 32px; --card-gap: 16px; --card-pad: 24px; }
 }
 @media (min-width: 1024px) {
-  :root { --pad: 48px; --section-y: 112px; --head-gap: 40px; --card-gap: 24px; --card-pad: 28px; --header-h: 76px; }
+  :root { --pad: 48px; --section-y: 88px; --head-gap: 40px; --card-gap: 24px; --card-pad: 28px; --header-h: 76px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

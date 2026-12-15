@@ -212,3 +212,15 @@
   .pkg-card__wrap, .pkg-card__details, .pkg-panel-wrap, .pkg-panel, .pkg-panel::before, .pkg-card__chev { transition: none !important; }
   .pkg-panel__inner { animation: none; }
 }
+
+/* телефон: пакеты листаются вбок, следующая карточка выглядывает справа */
+@media (max-width: 599px) {
+  .pkg-grid {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin-inline: calc(-1 * var(--pad)); padding: 4px var(--pad) 12px; scroll-padding-inline: var(--pad);
+    scrollbar-width: none;
+  }
+  .pkg-grid::-webkit-scrollbar { display: none; }
+  .pkg-grid > * { scroll-snap-align: start; }
+}
