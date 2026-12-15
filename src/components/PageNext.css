@@ -1,0 +1,11 @@
+.page-next { padding-block: 24px 40px; }
+.page-next__link {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px;
+  padding: 18px 20px; border-radius: 16px; text-decoration: none;
+  background: var(--c-green); color: var(--c-on-dark);
+}
+.page-next__link:hover { background: var(--c-green-hover); }
+.page-next__link:focus-visible { outline: 3px solid var(--c-gold); outline-offset: 3px; }
+.page-next__label { grid-column: 1; font-size: 14px; color: var(--c-on-dark-muted); }
+.page-next__title { grid-column: 1; font-size: 20px; font-weight: 700; }
+.page-next__link svg { grid-column: 2; grid-row: 1 / span 2; color: var(--c-gold-light); }

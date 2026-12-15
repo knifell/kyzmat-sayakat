@@ -1,7 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import { T } from './i18n.js'
 import useLang from './hooks/useLang.js'
-import useActiveSection from './hooks/useActiveSection.js'
 import useInView from './hooks/useInView.js'
 import useKeyboardOpen from './hooks/useKeyboardOpen.js'
 import { upcomingGroups, prefersReducedMotion } from './lib/format.js'
@@ -17,21 +16,54 @@ import FaqSection from './components/FaqSection.jsx'
 import BookingSection from './components/booking/BookingSection.jsx'
 import SiteFooter from './components/SiteFooter.jsx'
 import MobileActionBar from './components/MobileActionBar.jsx'
+import PageNext from './components/PageNext.jsx'
 
-const NAV_IDS = ['packages', 'dates', 'steps', 'docs', 'faq']
+const NAV_IDS = ['top', 'packages', 'steps', 'docs', 'faq']
+const PAGE_ORDER = ['top', 'packages', 'steps', 'docs', 'faq', 'book']
 
-// Прокрутить к разделу и перевести фокус на его заголовок
+// Какая страница открыта: берём из адреса (#packages, #faq-payment, #book…)
+function pageFromHash() {
+  const h = decodeURIComponent(location.hash.slice(1))
+  if (h.startsWith('faq')) return 'faq'
+  if (h === 'included') return 'packages'
+  if (h === 'videos') return 'steps'
+  if (h === '' || h === 'dates') return 'top'
+  if (PAGE_ORDER.includes(h)) return h
+  return null // чужая ссылка (#main и т.п.) — страницу не меняем
+}
+
+// Переход на страницу: новая запись в истории, «Назад» на телефоне возвращает обратно
 function navigateTo(id) {
-  const el = document.getElementById(id)
-  if (!el) return
-  el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' })
-  document.getElementById(`${id}-h`)?.focus({ preventScroll: true })
+  if (id === 'dates') id = 'top'
+  if (location.hash.slice(1) === id) {
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+    return
+  }
+  // pushState не прыгает к элементу с таким id, как это делает location.hash
+  history.pushState(null, '', `#${id}`)
+  window.dispatchEvent(new HashChangeEvent('hashchange'))
 }
 
 function Page({ t, lang, setLang }) {
   const { open } = useBooking()
   const items = useMemo(() => NAV_IDS.map(id => ({ id, label: t.nav[id] })), [t])
-  const activeId = useActiveSection(NAV_IDS)
+  const [page, setPage] = useState(() => pageFromHash() ?? 'top')
+  const activeId = page
+  const next = PAGE_ORDER[PAGE_ORDER.indexOf(page) + 1]
+  useEffect(() => {
+    const onHash = () => setPage(p => pageFromHash() ?? p)
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+  // новая страница открывается сверху, фокус на её заголовок
+  useLayoutEffect(() => {
+    if (location.hash.startsWith('#faq-')) return
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    document.getElementById(page === 'top' ? 'hero-h' : `${page}-h`)?.focus({ preventScroll: true })
+  }, [page])
+  // «Записаться» из любого места ведёт на страницу записи
+  const { focusReq } = useBooking()
+  useEffect(() => { if (focusReq) navigateTo('book') }, [focusReq])
   const groups = useMemo(() => upcomingGroups(4), [])
 
   // Меню на телефоне: «Назад» на Android закрывает меню (через историю)
@@ -67,9 +99,9 @@ function Page({ t, lang, setLang }) {
   }, [])
 
   // Нижняя панель
-  const heroVisible = useInView('.hero-actions', { initial: true })
-  const bookVisible = useInView('#book')
-  const footerVisible = useInView('.footer')
+  const heroVisible = useInView('.hero-actions', { initial: true, key: page })
+  const bookVisible = page === 'book'
+  const footerVisible = useInView('.footer', { key: page })
   const keyboardOpen = useKeyboardOpen()
   const barHidden = heroVisible || bookVisible || footerVisible || menuOpen || keyboardOpen
 
@@ -80,15 +112,15 @@ function Page({ t, lang, setLang }) {
       <SiteHeader t={t} lang={lang} onLang={setLang} items={items} activeId={activeId}
         menuOpen={menuOpen} onOpenMenu={openMenu} onCloseMenu={closeMenu} onNavigate={navigateTo} />
       <main id="main" tabIndex={-1}>
-        <Hero t={t} lang={lang} groups={groups} onNavigate={navigateTo}
-          onPickGroup={g => open({ pkg: g.pkg, group: g.date })} />
-        <PackagesSection t={t} lang={lang} />
-        <IncludedSection t={t} />
-        <StepsSection t={t} />
-        <DocsSection t={t} />
-        <VideosSection t={t} />
-        <FaqSection t={t} />
-        <BookingSection t={t} lang={lang} />
+        {page === 'top' && <Hero t={t} lang={lang} groups={groups} onNavigate={navigateTo}
+          onPickGroup={g => open({ pkg: g.pkg, group: g.date })} />}
+        {page === 'packages' && <><PackagesSection t={t} lang={lang} /><IncludedSection t={t} /></>}
+        {page === 'steps' && <><StepsSection t={t} /><VideosSection t={t} /></>}
+        {page === 'docs' && <DocsSection t={t} />}
+        {page === 'faq' && <FaqSection t={t} />}
+        {page === 'book' && <BookingSection t={t} lang={lang} />}
+        {next && <PageNext label={t.nextLabel} title={next === 'book' ? t.cta : t.nav[next]}
+          onClick={() => navigateTo(next)} href={`#${next}`} />}
       </main>
       <SiteFooter t={t} lang={lang} onLang={setLang} />
       <MobileActionBar t={t} hidden={barHidden} />
