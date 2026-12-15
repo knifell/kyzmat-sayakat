@@ -80,7 +80,6 @@ export default function PackagesSection({ t, lang }) {
       <div className="container">
         <div className="section-head">
           <h2 id="packages-h" tabIndex={-1}>{t.pkgTitle}</h2>
-          <p>{t.pkgText}</p>
         </div>
 
         <div className="pkg-grid">

@@ -126,3 +126,6 @@ p { max-width: 62ch; text-wrap: pretty; }
 @keyframes ks-print { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @keyframes ks-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes ks-spin { to { transform: rotate(360deg); } }
+
+/* заголовки получают фокус при переходе по страницам — без рамки */
+[tabindex="-1"]:focus { outline: none; }

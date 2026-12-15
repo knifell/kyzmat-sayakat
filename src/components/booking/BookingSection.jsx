@@ -9,7 +9,6 @@ export default function BookingSection({ t, lang }) {
       <div className="container book__inner">
         <div className="section-head book__head">
           <h2 id="book-h" tabIndex={-1}>{t.formTitle}</h2>
-          <p>{t.formText}</p>
         </div>
         <div className="book__panel">
           <BookingWizard t={t} lang={lang} />

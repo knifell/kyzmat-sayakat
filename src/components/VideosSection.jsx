@@ -48,7 +48,6 @@ export default function VideosSection({ t }) {
         <div className="videos__intro">
           <div className="section-head">
             <h2 id="videos-h" tabIndex={-1}>{t.socialTitle}</h2>
-            <p>{t.socialText}</p>
           </div>
           <div className="social-list social-list--desk">
             {['tiktok', 'instagram', 'facebook'].map(p => <SocialButton key={p} platform={p} t={t} />)}
@@ -57,9 +56,6 @@ export default function VideosSection({ t }) {
         <ul className="vrow" aria-label={t.videosListLabel}>
           {t.videos.map((v, i) => <VideoTile key={i} video={v} t={t} />)}
         </ul>
-        <div className="social-list social-list--mob">
-          {['tiktok', 'instagram', 'facebook'].map(p => <SocialButton key={p} platform={p} t={t} />)}
-        </div>
       </div>
     </section>
   )

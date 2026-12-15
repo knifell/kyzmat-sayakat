@@ -49,7 +49,6 @@ export default function FaqSection({ t }) {
         </div>
         <aside className="faq-help" aria-labelledby="faq-help-h">
           <h3 id="faq-help-h" className="faq-help__title">{t.faqHelpTitle}</h3>
-          <p className="faq-help__text">{t.faqHelpText}</p>
           <div className="faq-help__actions">
             <Button variant="gold" icon="whatsapp" href={waLink(t.waHello)} external newWindowText={t.newWindow}>WhatsApp</Button>
             <Button variant="outline" icon="phone" href={PHONE_HREF}>{t.call}</Button>

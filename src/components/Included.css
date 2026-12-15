@@ -36,3 +36,13 @@
   .inc-item__icon { width: 80px; height: 80px; }
   .inc-item__icon svg { width: 52px; height: 52px; }
 }
+
+/* телефон: плитки 2 в ряд, только иконка и название */
+@media (max-width: 767px) {
+  .inc-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .inc-item { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px; border: 0; background: var(--c-paper); border-radius: 16px; }
+  .inc-item + .inc-item { border-top: 0; }
+  .inc-item__icon svg { width: 36px; height: 36px; }
+  .inc-item__title { font-size: 1rem; }
+  .inc-item__desc { display: none; }
+}

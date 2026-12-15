@@ -72,14 +72,6 @@ export default function DepartureBoard({ t, lang, groups, onPick }) {
         </div>
       )}
 
-      {groups.length > 0 && (
-        <p className="board__other">
-          {t.boardOther}{' '}
-          <a className="link" href={waLink(t.waHello)} target="_blank" rel="noopener">
-            {t.boardOtherLink}<span className="visually-hidden"> {t.newWindow}</span>
-          </a>
-        </p>
-      )}
     </section>
   )
 }

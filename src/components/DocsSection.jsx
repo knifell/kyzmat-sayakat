@@ -64,16 +64,9 @@ export default function DocsSection({ t }) {
         <div className="docs-intro">
           <h2 id="docs-h" tabIndex={-1}>{t.docsTitle}</h2>
           <div className="docs-art" role="img" aria-label={t.docsArt}><DocsArt /></div>
-          <p className="docs-hint">{t.docsHint}</p>
         </div>
         <div className="docs-main">
           <DocsChecklist items={t.docs} t={t} />
-          <p className="docs-ask">
-            {t.docsAsk}{' '}
-            <a className="link" href={waLink(t.waHello)} target="_blank" rel="noopener">
-              {t.docsAskLink}<span className="visually-hidden"> {t.newWindow}</span>
-            </a>
-          </p>
         </div>
       </div>
     </section>
